@@ -4,6 +4,6 @@
 	email = ***EMAIL-REDACTED***
 	name = Ugur Yilmaz
 [core]
-	editor = vim
+	editor = nvim
 [gpg]
 	program = gpg
