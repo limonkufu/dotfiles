@@ -3,10 +3,12 @@
 [user]
 	email = ***EMAIL-REDACTED***
 	name = Ugur Yilmaz
+	signingkey = $HOME/.ssh/id_codesign.pub
 [core]
 	editor = nvim
 [gpg]
 	program = /opt/homebrew/bin/gpg
+	format = ssh
 [credential "https://github.com"]
 	helper = 
 	helper = !/opt/homebrew/bin/gh auth git-credential
