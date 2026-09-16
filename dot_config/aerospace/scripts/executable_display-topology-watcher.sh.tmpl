@@ -1,0 +1,37 @@
+#!/bin/bash
+set -u
+
+# The watcher owns physical topology only. It never reconciles focus, switches
+# virtual workspaces, or asks the layout engine to rebuild a workspace.
+aerospace_bin="/opt/homebrew/bin/aerospace"
+scripts_dir="{{ .chezmoi.homeDir }}/.config/aerospace/scripts"
+state_dir="{{ .chezmoi.homeDir }}/.config/aerospace/state"
+lock_file="$state_dir/display-topology-watcher.lock"
+
+/bin/mkdir -p "$state_dir"
+if ! /usr/bin/shlock -f "$lock_file" -p $$; then
+  exit 0
+fi
+trap '/bin/rm -f "$lock_file"' EXIT HUP INT TERM
+
+previous_signature=""
+if [ -s "$state_dir/current-display-topology" ]; then
+  previous_signature="$(/usr/bin/head -n 1 "$state_dir/current-display-topology")"
+fi
+/bin/sleep 0.75
+
+while "$aerospace_bin" list-monitors --count >/dev/null 2>&1; do
+  monitor_signature="$(
+    "$aerospace_bin" list-monitors --format '%{monitor-name}' 2>/dev/null \
+      | /usr/bin/sort \
+      | /usr/bin/paste -sd '|' -
+  )"
+
+  if [ -n "$monitor_signature" ] && [ "$monitor_signature" != "$previous_signature" ]; then
+    previous_signature="$monitor_signature"
+    /usr/bin/printf '%s\n' "$monitor_signature" >"$state_dir/current-display-topology"
+    /bin/bash "$scripts_dir/display-topology-changed.sh" >/dev/null 2>&1 || true
+  fi
+
+  /bin/sleep 3
+done

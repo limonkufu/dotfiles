@@ -1,0 +1,35 @@
+#!/bin/bash
+set -eu
+
+state_dir="{{ .chezmoi.homeDir }}/.config/aerospace/state"
+lock_file="$state_dir/flashspace-profile-change.lock"
+scripts_dir="{{ .chezmoi.homeDir }}/.config/aerospace/scripts"
+/bin/mkdir -p "$state_dir"
+
+if ! /usr/bin/shlock -f "$lock_file" -p $$; then
+  exit 0
+fi
+trap '/bin/rm -f "$lock_file"' EXIT HUP INT TERM
+
+# This callback is a topology lifecycle boundary, not a virtual-workspace
+# boundary. It may establish the profile baseline because the physical monitor
+# roles changed.
+# Cross-profile TMP sessions are invalid once the physical topology changes.
+/bin/bash "$scripts_dir/tmp-workspace.sh" drain
+/bin/bash "$scripts_dir/reconcile-windows.sh"
+
+profile="$(/opt/homebrew/bin/flashspace get-profile 2>/dev/null || true)"
+case "$profile" in
+  Home|Default)
+    ;;
+  *)
+    exit 0
+    ;;
+esac
+
+active_workspace="$(/opt/homebrew/bin/flashspace get-workspace 2>/dev/null || true)"
+if [ -z "$active_workspace" ]; then
+  active_workspace="DEV"
+fi
+
+/bin/bash "$scripts_dir/flashspace-workspace-changed.sh" "$active_workspace" ""

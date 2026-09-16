@@ -1,0 +1,72 @@
+#!/bin/bash
+set -eu
+
+action="${1:-}"
+window_id="${2:-}"
+context="${3:-}"
+state_dir="{{ .chezmoi.homeDir }}/.config/aerospace/state"
+state_file="$state_dir/chrome-window-contexts.tsv"
+lock_file="$state_dir/chrome-window-contexts.lock"
+
+/bin/mkdir -p "$state_dir"
+/usr/bin/touch "$state_file"
+
+case "$action" in
+  get)
+    [ -n "$window_id" ] || exit 0
+    /usr/bin/awk -F '\t' -v id="$window_id" \
+      '$1 == id { print $2; exit }' "$state_file"
+    ;;
+
+  set)
+    case "$context" in
+      WEB|DEV|AI|DOCS|IAM|NOTES|PERSONAL|COMMS|SLACK|MEDIA)
+        ;;
+      *)
+        exit 2
+        ;;
+    esac
+    [ -n "$window_id" ] || exit 2
+
+    if ! /usr/bin/shlock -f "$lock_file" -p $$; then
+      exit 0
+    fi
+    trap '/bin/rm -f "$lock_file"' EXIT HUP INT TERM
+
+    next_state="$(/usr/bin/mktemp "$state_dir/.chrome-window-contexts.XXXXXX")"
+    /usr/bin/awk -F '\t' -v id="$window_id" '$1 != id' "$state_file" >"$next_state"
+    /usr/bin/printf '%s\t%s\n' "$window_id" "$context" >>"$next_state"
+    /bin/mv "$next_state" "$state_file"
+    ;;
+
+  classify)
+    [ -n "$window_id" ] || exit 0
+    title="${3:-}"
+    if [ -z "$title" ]; then
+      title="$(/opt/homebrew/bin/aerospace echo --window-id "$window_id" -- '%{window-title}' 2>/dev/null || true)"
+    fi
+
+    case "$title" in
+      *"Personal - Google Chrome"*|Personal*)
+        /usr/bin/printf 'PERSONAL\n'
+        ;;
+      *"IAM – Part of group IAM"*|*"IAM - Part of group IAM"*|IAM*)
+        /usr/bin/printf 'IAM\n'
+        ;;
+      *"AI – Part of group CoPAI"*|*"AI - Part of group CoPAI"*|AI*|*ChatGPT*|*Claude*|*Gemini*)
+        /usr/bin/printf 'AI\n'
+        ;;
+      Docs*|*"Google Docs - Google Chrome"*|*"Google Drive - Google Chrome"*)
+        /usr/bin/printf 'DOCS\n'
+        ;;
+      Work*|*"Work - Google Chrome"*)
+        /usr/bin/printf 'DEV\n'
+        ;;
+    esac
+    ;;
+
+  *)
+    /usr/bin/printf 'Usage: %s {get WINDOW_ID|set WINDOW_ID CONTEXT|classify WINDOW_ID [TITLE]}\n' "$0" >&2
+    exit 2
+    ;;
+esac

@@ -17,11 +17,19 @@
 # options using:
 #     config nu --doc | nu-highlight | less -R
 
+const NU_PLUGIN_DIRS = [
+  ($nu.current-exe | path dirname)
+  ...$NU_PLUGIN_DIRS
+]
+
 # Disable welcome message
 $env.config.show_banner = false
 
 # Set Editor
 $env.config.buffer_editor = "zed"
+
+# Set $ans.last to be enabled
+$env.config.max_last_result_size = 10mb
 
 # Set python, go etc, other GNU homebrew stuff is set on ~/.bash_profile
 $env.path ++= [(brew --prefix python@3.14)/libexec/bin]
@@ -36,18 +44,21 @@ use ~/.config/nushell/completions/git-completions.nu *
 mkdir ($nu.data-dir | path join "vendor/autoload")
 
 # Aliases
-alias s = switcher
+# alias s = switcher
 alias l = ls --all
 alias c = clear
 alias ll = ls -l
 alias ltt = eza --tree --level=2 --long --icons --git
 alias v = nvim
 alias k = kubectl
+alias mr = glab mr view --web
 alias pshell = overlay use .venv/bin/activate.nu
 use ~/.config/nushell/aliases/git-aliases.nu *
 use ~/.config/nushell/aliases/docker-aliases.nu *
+use ~/.config/nushell/aliases/jira-cli.nu *
 source ~/.config/nushell/scripts/w.nu
 use ~/.config/nushell/scripts/awse.nu *
+use ~/.config/nushell/scripts/set-env.nu *
 
 # Disable poetry virtualenv prompth
 $env.VIRTUAL_ENV_DISABLE_PROMPT = true
@@ -59,21 +70,27 @@ def --env mkcd [dir: string] {
 
 # JJ
 # Run this once if path setup for init scripts not working
-jj util completion nushell | save -f ($nu.data-dir | path join "vendor/autoload/jj.nu")
+jj util completion nushell | save -f ($nu.data-dir | path join "vendor/autoload/1_jj.nu")
 
 # Zoxide
 # Run this once if path setup for init scripts not working
 # zoxide init nushell | save -f ~/.config/nushell/zoxide.nu
-zoxide init nushell |  save -f ($nu.data-dir | path join "vendor/autoload/zoxide.nu")
+zoxide init nushell |  save -f ($nu.data-dir | path join "vendor/autoload/1_zoxide.nu")
 # source ~/.config/nushell/zoxide.nu
 
 # Atuin
-# Run this once if path setup for init scripts not working
-# atuin init nu | save -f ~/.config/nushell/atuin.nu
-atuin init nu |  save -f ($nu.data-dir | path join "vendor/autoload/atuin.nu")
-# source ~/.config/nushell/atuin.nu
+# atuin pty-proxy init nu | save -f ($nu.data-dir | path join "vendor/autoload/0_atuin.nu")
+# atuin init nu |  save -f ($nu.data-dir | path join "vendor/autoload/1_atuin.nu")
+source ~/.local/share/atuin/pty-proxy-init.nu
+source ~/.local/share/atuin/init.nu
+
+
+# temp fix for atuin history issue: https://github.com/atuinsh/atuin/issues/3308
+# mkdir ~/.local/share/atuin/
+# atuin init nu | save -f ~/.local/share/atuin/init.nu
+# ^bat ~/.local/share/atuin/init.nu | str replace '$cmd e>|' '$cmd |' | save -f ($nu.data-dir | path join "vendor/autoload/atuin.nu")
 
 # Starship Setup
 # Run this once if path setup for init scripts not working
 # starship init nu | save -f ~/.config/nushell/starship.nu
-starship init nu | save -f ($nu.data-dir | path join "vendor/autoload/starship.nu")
+starship init nu | save -f ($nu.data-dir | path join "vendor/autoload/9_starship.nu")

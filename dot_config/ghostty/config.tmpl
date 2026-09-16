@@ -1,0 +1,39 @@
+theme = Catppuccin Mocha
+font-family = "CaskaydiaCove Nerd Font Mono"
+# font-family = "DepartureMono Nerd Font Mono"
+font-size = 16
+
+background-blur-radius = 20
+window-decoration = true
+window-padding-x = 8
+window-padding-y = 8
+split-divider-color = #CC5500
+
+macos-titlebar-style = transparent
+
+# Unbind CMD+... keys so they will be forwarded to Zellij
+# keybind = cmd+t=unbind
+# keybind = cmd+n=unbind
+# keybind = cmd+c=unbind
+# keybind = cmd+w=unbind
+# keybind = cmd+opt+left=unbind
+# keybind = cmd+opt+right=unbind
+macos-option-as-alt = true
+
+shell-integration-features = sudo
+clipboard-trim-trailing-spaces = true
+
+working-directory = {{ .chezmoi.homeDir }}/dev
+window-inherit-working-directory = false
+tab-inherit-working-directory = false
+split-inherit-working-directory = true
+
+quit-after-last-window-closed = true
+
+notify-on-command-finish = unfocused
+notify-on-command-finish-after = 10s
+# Load custom shaders from dir using gttyc
+custom-shader-animation = true
+config-file = shaders
+
+keybind = shift+enter=text:\n

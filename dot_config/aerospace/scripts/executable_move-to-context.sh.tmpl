@@ -1,0 +1,31 @@
+#!/bin/bash
+set -eu
+
+context="${1:-}"
+case "$context" in
+  WEB|DEV|AI|DOCS|IAM|NOTES|PERSONAL|COMMS|SLACK|MEDIA)
+    ;;
+  *)
+    exit 0
+    ;;
+esac
+
+aerospace_bin="/opt/homebrew/bin/aerospace"
+scripts_dir="{{ .chezmoi.homeDir }}/.config/aerospace/scripts"
+profile="$(/opt/homebrew/bin/flashspace get-profile 2>/dev/null || true)"
+target_context="$context"
+if [ "$profile" = "Default" ] && [ "$context" = "SLACK" ]; then
+  target_context="COMMS"
+fi
+window_id="$($aerospace_bin list-windows --focused --format '%{window-id}' 2>/dev/null || true)"
+[ -n "$window_id" ] || exit 0
+
+bundle_id="$($aerospace_bin echo --window-id "$window_id" -- '%{app-bundle-id}' 2>/dev/null || true)"
+if [ "$bundle_id" = "com.google.Chrome" ]; then
+  /bin/bash "$scripts_dir/chrome-context.sh" set "$window_id" "$target_context"
+fi
+
+"$aerospace_bin" move-node-to-workspace \
+  --window-id "$window_id" --focus-follows-window -- "$target_context"
+
+/bin/bash "$scripts_dir/switch-context.sh" "$context"

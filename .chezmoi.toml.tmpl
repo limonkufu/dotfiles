@@ -1,0 +1,6 @@
+{{- $personalEmail := promptStringOnce . "personalEmail" "Personal git email" -}}
+{{- $workEmail := promptStringOnce . "workEmail" "Work git email" -}}
+
+[data]
+    personalEmail = {{ $personalEmail | quote }}
+    workEmail = {{ $workEmail | quote }}

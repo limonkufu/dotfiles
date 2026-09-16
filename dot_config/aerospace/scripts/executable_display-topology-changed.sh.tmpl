@@ -1,0 +1,43 @@
+#!/bin/bash
+set -eu
+
+aerospace_bin="/opt/homebrew/bin/aerospace"
+flashspace_bin="/opt/homebrew/bin/flashspace"
+scripts_dir="{{ .chezmoi.homeDir }}/.config/aerospace/scripts"
+state_dir="{{ .chezmoi.homeDir }}/.config/aerospace/state"
+lock_file="$state_dir/display-topology-change.lock"
+
+/bin/mkdir -p "$state_dir"
+if ! /usr/bin/shlock -f "$lock_file" -p $$; then
+  exit 0
+fi
+trap '/bin/rm -f "$lock_file"' EXIT HUP INT TERM
+
+monitor_names="$("$aerospace_bin" list-monitors --format '%{monitor-name}' 2>/dev/null || true)"
+if [ -z "$monitor_names" ]; then
+  monitor_names="$("$flashspace_bin" list-displays 2>/dev/null || true)"
+fi
+
+if /usr/bin/printf '%s\n' "$monitor_names" | /usr/bin/grep -Fqx 'DELL U3824DW'; then
+  desired_profile="Default"
+else
+  desired_profile="Home"
+fi
+
+current_profile="$("$flashspace_bin" get-profile 2>/dev/null || true)"
+if [ "$current_profile" != "$desired_profile" ]; then
+  "$flashspace_bin" profile "$desired_profile"
+
+  # Wait briefly for FlashSpace to publish the new active profile. Its native
+  # callback normally starts reconciliation; the direct call below is a safe
+  # fallback and is de-duplicated by the profile-change lock.
+  attempt=0
+  while [ "$attempt" -lt 20 ]; do
+    current_profile="$("$flashspace_bin" get-profile 2>/dev/null || true)"
+    [ "$current_profile" = "$desired_profile" ] && break
+    attempt=$((attempt + 1))
+    /bin/sleep 0.1
+  done
+fi
+
+/bin/bash "$scripts_dir/flashspace-profile-changed.sh"

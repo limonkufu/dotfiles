@@ -1,0 +1,164 @@
+#!/bin/bash
+set -eu
+
+action="${1:-open}"
+aerospace_bin="/opt/homebrew/bin/aerospace"
+flashspace_bin="/opt/homebrew/bin/flashspace"
+state_dir="{{ .chezmoi.homeDir }}/.config/aerospace/state"
+state_file="$state_dir/tmp-windows.tsv"
+
+/bin/mkdir -p "$state_dir"
+/usr/bin/touch "$state_file"
+
+window_exists() {
+  candidate_id="$1"
+  "$aerospace_bin" list-windows --all --format '%{window-id}' 2>/dev/null \
+    | /usr/bin/grep -Fqx -- "$candidate_id"
+}
+
+origin_for_window() {
+  candidate_id="$1"
+  /usr/bin/awk -F '\t' -v id="$candidate_id" \
+    '$1 == id { print $2; exit }' "$state_file"
+}
+
+original_layout_for_window() {
+  candidate_id="$1"
+  /usr/bin/awk -F '\t' -v id="$candidate_id" \
+    '$1 == id { print $4; exit }' "$state_file"
+}
+
+restore_window_layout() {
+  candidate_id="$1"
+  original_layout="${2:-tiling}"
+
+  if [ "$original_layout" = "floating" ]; then
+    "$aerospace_bin" layout --window-id "$candidate_id" floating >/dev/null 2>&1 || true
+  else
+    "$aerospace_bin" layout --window-id "$candidate_id" tiling >/dev/null 2>&1 || true
+  fi
+}
+
+remove_record() {
+  candidate_id="$1"
+  next_state="$(/usr/bin/mktemp "$state_dir/.tmp-windows.XXXXXX")"
+  /usr/bin/awk -F '\t' -v id="$candidate_id" '$1 != id' "$state_file" >"$next_state"
+  /bin/mv "$next_state" "$state_file"
+}
+
+reset_tmp_layout() {
+  "$aerospace_bin" layout --workspace TMP --root h_tiles >/dev/null 2>&1 || true
+  "$aerospace_bin" balance-sizes --workspace TMP >/dev/null 2>&1 || true
+}
+
+focus_origin() {
+  destination="$1"
+
+  case "$destination" in
+    WEB|DEV|AI|DOCS|IAM|NOTES|PERSONAL|COMMS|SLACK|MEDIA)
+      /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/switch-context.sh "$destination"
+      ;;
+    *)
+      "$aerospace_bin" workspace -- "$destination"
+      ;;
+  esac
+}
+
+restore_windows() {
+  should_focus="$1"
+  focused_id="$("$aerospace_bin" list-windows --focused --format '%{window-id}' 2>/dev/null || true)"
+  preferred_origin="$(origin_for_window "$focused_id")"
+  last_origin=""
+
+  while IFS=$'\t' read -r window_id origin_workspace source_profile original_layout; do
+    [ -n "$window_id" ] || continue
+    [ -n "$origin_workspace" ] || continue
+    last_origin="$origin_workspace"
+
+    if window_exists "$window_id"; then
+      "$aerospace_bin" move-node-to-workspace --window-id "$window_id" -- "$origin_workspace" \
+        >/dev/null 2>&1 || true
+      restore_window_layout "$window_id" "${original_layout:-tiling}"
+    fi
+  done <"$state_file"
+
+  : >"$state_file"
+  reset_tmp_layout
+
+  if [ "$should_focus" = "yes" ]; then
+    destination="${preferred_origin:-$last_origin}"
+    if [ -n "$destination" ]; then
+      focus_origin "$destination"
+    fi
+  fi
+}
+
+case "$action" in
+  add)
+    window_id="$("$aerospace_bin" list-windows --focused --format '%{window-id}' 2>/dev/null || true)"
+    [ -n "$window_id" ] || exit 0
+
+    source_workspace="$("$aerospace_bin" echo --window-id "$window_id" -- '%{workspace}' 2>/dev/null || true)"
+    [ -n "$source_workspace" ] || exit 0
+
+    if [ "$source_workspace" = "TMP" ]; then
+      origin_workspace="$(origin_for_window "$window_id")"
+      [ -n "$origin_workspace" ] || exit 0
+      original_layout="$(original_layout_for_window "$window_id")"
+
+      "$aerospace_bin" move-node-to-workspace --window-id "$window_id" -- "$origin_workspace"
+      restore_window_layout "$window_id" "${original_layout:-tiling}"
+      remove_record "$window_id"
+      reset_tmp_layout
+      focus_origin "$origin_workspace"
+      exit 0
+    fi
+
+    if [ -n "$(origin_for_window "$window_id")" ]; then
+      exit 0
+    fi
+
+    source_profile="$("$flashspace_bin" get-profile 2>/dev/null || true)"
+    window_layout="$("$aerospace_bin" echo --window-id "$window_id" -- '%{window-layout}' 2>/dev/null || true)"
+    if [ "$window_layout" = "floating" ]; then
+      original_layout="floating"
+    else
+      original_layout="tiling"
+    fi
+    /usr/bin/printf '%s\t%s\t%s\t%s\n' \
+      "$window_id" "$source_workspace" "$source_profile" "$original_layout" >>"$state_file"
+
+    if ! "$aerospace_bin" move-node-to-workspace \
+      --window-id "$window_id" --focus-follows-window -- TMP; then
+      remove_record "$window_id"
+      exit 1
+    fi
+
+    # A floating source window should tile while borrowed so layout commands
+    # apply to the TMP tree. Its original state is restored on return.
+    "$aerospace_bin" layout --window-id "$window_id" tiling >/dev/null 2>&1 || true
+    reset_tmp_layout
+    ;;
+
+  open)
+    # Preserve the layout selected during this TMP session when revisiting it.
+    "$aerospace_bin" workspace -- TMP
+    ;;
+
+  restore)
+    restore_windows yes
+    ;;
+
+  drain)
+    restore_windows no
+    ;;
+
+  clear)
+    : >"$state_file"
+    ;;
+
+  *)
+    /usr/bin/printf 'Usage: %s {add|open|restore|drain|clear}\n' "$0" >&2
+    exit 2
+    ;;
+esac

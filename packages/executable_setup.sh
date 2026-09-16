@@ -10,5 +10,5 @@ COMMENT=\#*
 sudo -v
 
 info "Installing Brewfile packages..."
-brew bundle --file=$HOME/Brewfile
+brew bundle --file=../Brewfile
 success "Finished installing Brewfile packages."

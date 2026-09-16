@@ -7,10 +7,178 @@
         {
           "apps" : [
             {
+              "bundleIdentifier" : "com.google.Chrome",
+              "iconPath" : "/Applications/Google Chrome.app/Contents/Resources/app.icns",
+              "name" : "Google Chrome"
+            },
+            {
+              "bundleIdentifier" : "com.openai.codex",
+              "iconPath" : "/Applications/ChatGPT.app/Contents/Resources/app.icns",
+              "name" : "ChatGPT"
+            },
+            {
+              "bundleIdentifier" : "com.anthropic.claudefordesktop",
+              "iconPath" : "/Applications/Claude.app/Contents/Resources/electron.icns",
+              "name" : "Claude"
+            },
+            {
+              "bundleIdentifier" : "app.supabit.supacode",
+              "iconPath" : "/Applications/Supacode.app/Contents/Resources/AppIcon.icns",
+              "name" : "Supacode"
+            },
+            {
               "bundleIdentifier" : "com.mitchellh.ghostty",
-              "iconPath" : "/Applications/Ghostty.app/Contents/Resources/AppIcon.icns",
+              "iconPath" : "/Applications/Ghostty.app/Contents/Resources/Ghostty.icns",
               "name" : "Ghostty"
             },
+            {
+              "bundleIdentifier" : "dev.zed.Zed",
+              "iconPath" : "/Applications/Zed.app/Contents/Resources/Zed.icns",
+              "name" : "Zed"
+            },
+            {
+              "bundleIdentifier" : "com.microsoft.VSCode",
+              "iconPath" : "/Applications/Visual Studio Code.app/Contents/Resources/Code.icns",
+              "name" : "Visual Studio Code"
+            }
+          ],
+          "display" : "DELL U3824DW",
+          "id" : "6B8DB12F-4258-442A-A09D-7FD6D3EF5E20",
+          "name" : "DEV"
+        },
+        {
+          "apps" : [
+            {
+              "bundleIdentifier" : "com.google.Chrome",
+              "iconPath" : "/Applications/Google Chrome.app/Contents/Resources/app.icns",
+              "name" : "Google Chrome"
+            },
+            {
+              "bundleIdentifier" : "com.openai.codex",
+              "iconPath" : "/Applications/ChatGPT.app/Contents/Resources/app.icns",
+              "name" : "ChatGPT"
+            },
+            {
+              "bundleIdentifier" : "com.anthropic.claudefordesktop",
+              "iconPath" : "/Applications/Claude.app/Contents/Resources/electron.icns",
+              "name" : "Claude"
+            },
+            {
+              "bundleIdentifier" : "app.supabit.supacode",
+              "iconPath" : "/Applications/Supacode.app/Contents/Resources/AppIcon.icns",
+              "name" : "Supacode"
+            },
+            {
+              "bundleIdentifier" : "com.mitchellh.ghostty",
+              "iconPath" : "/Applications/Ghostty.app/Contents/Resources/Ghostty.icns",
+              "name" : "Ghostty"
+            },
+            {
+              "bundleIdentifier" : "dev.zed.Zed",
+              "iconPath" : "/Applications/Zed.app/Contents/Resources/Zed.icns",
+              "name" : "Zed"
+            },
+            {
+              "bundleIdentifier" : "com.microsoft.VSCode",
+              "iconPath" : "/Applications/Visual Studio Code.app/Contents/Resources/Code.icns",
+              "name" : "Visual Studio Code"
+            }
+          ],
+          "display" : "DELL U3824DW",
+          "id" : "4FE98C34-2B6C-4420-BFB9-DC3D229178E9",
+          "name" : "AI"
+        },
+        {
+          "apps" : [
+            {
+              "bundleIdentifier" : "com.google.Chrome",
+              "iconPath" : "/Applications/Google Chrome.app/Contents/Resources/app.icns",
+              "name" : "Google Chrome"
+            },
+            {
+              "bundleIdentifier" : "com.openai.codex",
+              "iconPath" : "/Applications/ChatGPT.app/Contents/Resources/app.icns",
+              "name" : "ChatGPT"
+            },
+            {
+              "bundleIdentifier" : "com.anthropic.claudefordesktop",
+              "iconPath" : "/Applications/Claude.app/Contents/Resources/electron.icns",
+              "name" : "Claude"
+            },
+            {
+              "bundleIdentifier" : "app.supabit.supacode",
+              "iconPath" : "/Applications/Supacode.app/Contents/Resources/AppIcon.icns",
+              "name" : "Supacode"
+            },
+            {
+              "bundleIdentifier" : "com.mitchellh.ghostty",
+              "iconPath" : "/Applications/Ghostty.app/Contents/Resources/Ghostty.icns",
+              "name" : "Ghostty"
+            },
+            {
+              "bundleIdentifier" : "dev.zed.Zed",
+              "iconPath" : "/Applications/Zed.app/Contents/Resources/Zed.icns",
+              "name" : "Zed"
+            },
+            {
+              "bundleIdentifier" : "com.microsoft.VSCode",
+              "iconPath" : "/Applications/Visual Studio Code.app/Contents/Resources/Code.icns",
+              "name" : "Visual Studio Code"
+            }
+          ],
+          "display" : "DELL U3824DW",
+          "id" : "FBB8BEF9-DA17-4E20-8486-56D4FE34B805",
+          "name" : "DOCS"
+        },
+        {
+          "apps" : [
+            {
+              "bundleIdentifier" : "com.google.Chrome",
+              "iconPath" : "/Applications/Google Chrome.app/Contents/Resources/app.icns",
+              "name" : "Google Chrome"
+            },
+            {
+              "bundleIdentifier" : "com.openai.codex",
+              "iconPath" : "/Applications/ChatGPT.app/Contents/Resources/app.icns",
+              "name" : "ChatGPT"
+            },
+            {
+              "bundleIdentifier" : "com.anthropic.claudefordesktop",
+              "iconPath" : "/Applications/Claude.app/Contents/Resources/electron.icns",
+              "name" : "Claude"
+            },
+            {
+              "bundleIdentifier" : "app.supabit.supacode",
+              "iconPath" : "/Applications/Supacode.app/Contents/Resources/AppIcon.icns",
+              "name" : "Supacode"
+            },
+            {
+              "bundleIdentifier" : "com.mitchellh.ghostty",
+              "iconPath" : "/Applications/Ghostty.app/Contents/Resources/Ghostty.icns",
+              "name" : "Ghostty"
+            },
+            {
+              "bundleIdentifier" : "dev.zed.Zed",
+              "iconPath" : "/Applications/Zed.app/Contents/Resources/Zed.icns",
+              "name" : "Zed"
+            },
+            {
+              "bundleIdentifier" : "com.microsoft.VSCode",
+              "iconPath" : "/Applications/Visual Studio Code.app/Contents/Resources/Code.icns",
+              "name" : "Visual Studio Code"
+            }
+          ],
+          "display" : "DELL U3824DW",
+          "id" : "A355AF3F-CD27-4C26-8010-F5A974A5D493",
+          "name" : "IAM"
+        },
+        {
+          "appToFocus" : {
+            "bundleIdentifier" : "app.zen-browser.zen",
+            "iconPath" : "/Applications/Zen Browser.app/Contents/Resources/firefox.icns",
+            "name" : "Zen"
+          },
+          "apps" : [
             {
               "bundleIdentifier" : "app.zen-browser.zen",
               "iconPath" : "/Applications/Zen Browser.app/Contents/Resources/firefox.icns",
@@ -18,11 +186,32 @@
             }
           ],
           "display" : "DELL U3824DW",
-          "id" : "B4C11459-9991-452F-A1F5-A54DC24E9FDE",
-          "name" : "Main",
-          "shortcut" : "opt+1"
+          "id" : "170BCF34-C1F0-4371-8C27-8B3FA035672F",
+          "name" : "WEB"
         },
         {
+          "appToFocus" : {
+            "bundleIdentifier" : "md.obsidian",
+            "iconPath" : "/Applications/Obsidian.app/Contents/Resources/icon.icns",
+            "name" : "Obsidian"
+          },
+          "apps" : [
+            {
+              "bundleIdentifier" : "md.obsidian",
+              "iconPath" : "/Applications/Obsidian.app/Contents/Resources/icon.icns",
+              "name" : "Obsidian"
+            }
+          ],
+          "display" : "DELL U3824DW",
+          "id" : "8E299E30-CB1C-4B92-B51F-B9088D2FCE52",
+          "name" : "NOTES"
+        },
+        {
+          "appToFocus" : {
+            "bundleIdentifier" : "com.tinyspeck.slackmacgap",
+            "iconPath" : "/Applications/Slack.app/Contents/Resources/electron.icns",
+            "name" : "Slack"
+          },
           "apps" : [
             {
               "bundleIdentifier" : "com.tinyspeck.slackmacgap",
@@ -31,17 +220,31 @@
             },
             {
               "bundleIdentifier" : "com.microsoft.Outlook",
-              "iconPath" : "/Applications/Microsoft Outlook.app/Contents/Resources/Outlook.icns",
+              "iconPath" : "/Applications/Microsoft Outlook.app/Contents/Resources/Outlook_macOS.icns",
               "name" : "Microsoft Outlook"
+            },
+            {
+              "bundleIdentifier" : "com.apple.iCal",
+              "iconPath" : "/System/Applications/Calendar.app/Contents/Resources/AppIcon.icns",
+              "name" : "Calendar"
             }
           ],
-          "display" : "DELL U3824DW",
+          "display" : "Built-in Retina Display",
           "id" : "F8D8CF10-5ED0-4EF5-A984-E7AD7952F394",
-          "name" : "Comms",
-          "shortcut" : "opt+2"
+          "name" : "COMMS"
         },
         {
+          "appToFocus" : {
+            "bundleIdentifier" : "ru.keepcoder.Telegram",
+            "iconPath" : "/Applications/Telegram.app/Contents/Resources/AppIcon.icns",
+            "name" : "Telegram"
+          },
           "apps" : [
+            {
+              "bundleIdentifier" : "com.google.Chrome",
+              "iconPath" : "/Applications/Google Chrome.app/Contents/Resources/app.icns",
+              "name" : "Google Chrome"
+            },
             {
               "bundleIdentifier" : "ru.keepcoder.Telegram",
               "iconPath" : "/Applications/Telegram.app/Contents/Resources/AppIcon.icns",
@@ -50,25 +253,310 @@
           ],
           "display" : "Built-in Retina Display",
           "id" : "F5F7B18B-B7B5-4453-917C-0EC88FDA07D5",
-          "name" : "Personal",
-          "shortcut" : "opt+6"
+          "name" : "PERSONAL"
         },
         {
+          "appToFocus" : {
+            "bundleIdentifier" : "com.spotify.client",
+            "iconPath" : "/Applications/Spotify.app/Contents/Resources/AppIcon.icns",
+            "name" : "Spotify"
+          },
+          "apps" : [
+            {
+              "bundleIdentifier" : "com.spotify.client",
+              "iconPath" : "/Applications/Spotify.app/Contents/Resources/AppIcon.icns",
+              "name" : "Spotify"
+            }
+          ],
+          "display" : "DELL U3824DW",
+          "id" : "40AA042D-FF14-48E4-B0CF-8A416E41D1EB",
+          "name" : "MEDIA"
+        }
+      ]
+    },
+    {
+      "id" : "97AE43D0-8AA0-4EE2-9BCD-D1DE3996517F",
+      "name" : "Home",
+      "workspaces" : [
+        {
+          "apps" : [
+            {
+              "bundleIdentifier" : "com.google.Chrome",
+              "iconPath" : "/Applications/Google Chrome.app/Contents/Resources/app.icns",
+              "name" : "Google Chrome"
+            },
+            {
+              "bundleIdentifier" : "com.openai.codex",
+              "iconPath" : "/Applications/ChatGPT.app/Contents/Resources/app.icns",
+              "name" : "ChatGPT"
+            },
+            {
+              "bundleIdentifier" : "com.anthropic.claudefordesktop",
+              "iconPath" : "/Applications/Claude.app/Contents/Resources/electron.icns",
+              "name" : "Claude"
+            },
+            {
+              "bundleIdentifier" : "app.supabit.supacode",
+              "iconPath" : "/Applications/Supacode.app/Contents/Resources/AppIcon.icns",
+              "name" : "Supacode"
+            },
+            {
+              "bundleIdentifier" : "com.mitchellh.ghostty",
+              "iconPath" : "/Applications/Ghostty.app/Contents/Resources/Ghostty.icns",
+              "name" : "Ghostty"
+            },
+            {
+              "bundleIdentifier" : "dev.zed.Zed",
+              "iconPath" : "/Applications/Zed.app/Contents/Resources/Zed.icns",
+              "name" : "Zed"
+            },
+            {
+              "bundleIdentifier" : "com.microsoft.VSCode",
+              "iconPath" : "/Applications/Visual Studio Code.app/Contents/Resources/Code.icns",
+              "name" : "Visual Studio Code"
+            }
+          ],
+          "display" : "LC27G7xT",
+          "id" : "0687CD21-324C-43E7-84CB-8947B1FE405F",
+          "name" : "DEV"
+        },
+        {
+          "apps" : [
+            {
+              "bundleIdentifier" : "com.google.Chrome",
+              "iconPath" : "/Applications/Google Chrome.app/Contents/Resources/app.icns",
+              "name" : "Google Chrome"
+            },
+            {
+              "bundleIdentifier" : "com.openai.codex",
+              "iconPath" : "/Applications/ChatGPT.app/Contents/Resources/app.icns",
+              "name" : "ChatGPT"
+            },
+            {
+              "bundleIdentifier" : "com.anthropic.claudefordesktop",
+              "iconPath" : "/Applications/Claude.app/Contents/Resources/electron.icns",
+              "name" : "Claude"
+            },
+            {
+              "bundleIdentifier" : "app.supabit.supacode",
+              "iconPath" : "/Applications/Supacode.app/Contents/Resources/AppIcon.icns",
+              "name" : "Supacode"
+            },
+            {
+              "bundleIdentifier" : "com.mitchellh.ghostty",
+              "iconPath" : "/Applications/Ghostty.app/Contents/Resources/Ghostty.icns",
+              "name" : "Ghostty"
+            },
+            {
+              "bundleIdentifier" : "dev.zed.Zed",
+              "iconPath" : "/Applications/Zed.app/Contents/Resources/Zed.icns",
+              "name" : "Zed"
+            },
+            {
+              "bundleIdentifier" : "com.microsoft.VSCode",
+              "iconPath" : "/Applications/Visual Studio Code.app/Contents/Resources/Code.icns",
+              "name" : "Visual Studio Code"
+            }
+          ],
+          "display" : "PA248",
+          "id" : "D99EDADC-919F-47FC-9E31-902ABED75C14",
+          "name" : "AI"
+        },
+        {
+          "apps" : [
+            {
+              "bundleIdentifier" : "com.google.Chrome",
+              "iconPath" : "/Applications/Google Chrome.app/Contents/Resources/app.icns",
+              "name" : "Google Chrome"
+            },
+            {
+              "bundleIdentifier" : "com.openai.codex",
+              "iconPath" : "/Applications/ChatGPT.app/Contents/Resources/app.icns",
+              "name" : "ChatGPT"
+            },
+            {
+              "bundleIdentifier" : "com.anthropic.claudefordesktop",
+              "iconPath" : "/Applications/Claude.app/Contents/Resources/electron.icns",
+              "name" : "Claude"
+            },
+            {
+              "bundleIdentifier" : "app.supabit.supacode",
+              "iconPath" : "/Applications/Supacode.app/Contents/Resources/AppIcon.icns",
+              "name" : "Supacode"
+            },
+            {
+              "bundleIdentifier" : "com.mitchellh.ghostty",
+              "iconPath" : "/Applications/Ghostty.app/Contents/Resources/Ghostty.icns",
+              "name" : "Ghostty"
+            },
+            {
+              "bundleIdentifier" : "dev.zed.Zed",
+              "iconPath" : "/Applications/Zed.app/Contents/Resources/Zed.icns",
+              "name" : "Zed"
+            },
+            {
+              "bundleIdentifier" : "com.microsoft.VSCode",
+              "iconPath" : "/Applications/Visual Studio Code.app/Contents/Resources/Code.icns",
+              "name" : "Visual Studio Code"
+            }
+          ],
+          "display" : "PA248",
+          "id" : "20F61611-997B-4AEC-B26D-663F11D0805D",
+          "name" : "DOCS"
+        },
+        {
+          "apps" : [
+            {
+              "bundleIdentifier" : "com.google.Chrome",
+              "iconPath" : "/Applications/Google Chrome.app/Contents/Resources/app.icns",
+              "name" : "Google Chrome"
+            },
+            {
+              "bundleIdentifier" : "com.openai.codex",
+              "iconPath" : "/Applications/ChatGPT.app/Contents/Resources/app.icns",
+              "name" : "ChatGPT"
+            },
+            {
+              "bundleIdentifier" : "com.anthropic.claudefordesktop",
+              "iconPath" : "/Applications/Claude.app/Contents/Resources/electron.icns",
+              "name" : "Claude"
+            },
+            {
+              "bundleIdentifier" : "app.supabit.supacode",
+              "iconPath" : "/Applications/Supacode.app/Contents/Resources/AppIcon.icns",
+              "name" : "Supacode"
+            },
+            {
+              "bundleIdentifier" : "com.mitchellh.ghostty",
+              "iconPath" : "/Applications/Ghostty.app/Contents/Resources/Ghostty.icns",
+              "name" : "Ghostty"
+            },
+            {
+              "bundleIdentifier" : "dev.zed.Zed",
+              "iconPath" : "/Applications/Zed.app/Contents/Resources/Zed.icns",
+              "name" : "Zed"
+            },
+            {
+              "bundleIdentifier" : "com.microsoft.VSCode",
+              "iconPath" : "/Applications/Visual Studio Code.app/Contents/Resources/Code.icns",
+              "name" : "Visual Studio Code"
+            }
+          ],
+          "display" : "LC27G7xT",
+          "id" : "495F02F0-7008-483D-8EB8-CBEF6010AD7F",
+          "name" : "IAM"
+        },
+        {
+          "appToFocus" : {
+            "bundleIdentifier" : "app.zen-browser.zen",
+            "iconPath" : "/Applications/Zen Browser.app/Contents/Resources/firefox.icns",
+            "name" : "Zen"
+          },
+          "apps" : [
+            {
+              "bundleIdentifier" : "app.zen-browser.zen",
+              "iconPath" : "/Applications/Zen Browser.app/Contents/Resources/firefox.icns",
+              "name" : "Zen"
+            }
+          ],
+          "display" : "LC27G7xT",
+          "id" : "10543A21-7ED4-48AD-AF80-3563E88DAC8B",
+          "name" : "WEB"
+        },
+        {
+          "appToFocus" : {
+            "bundleIdentifier" : "md.obsidian",
+            "iconPath" : "/Applications/Obsidian.app/Contents/Resources/icon.icns",
+            "name" : "Obsidian"
+          },
           "apps" : [
             {
               "bundleIdentifier" : "md.obsidian",
               "iconPath" : "/Applications/Obsidian.app/Contents/Resources/icon.icns",
               "name" : "Obsidian"
-            },
-            {
-              "bundleIdentifier" : "us.zoom.xos",
-              "iconPath" : "/Applications/zoom.us.app/Contents/Resources/ZPLogo.icns",
-              "name" : "zoom.us"
             }
           ],
-          "display" : "DELL U3824DW",
-          "id" : "8E299E30-CB1C-4B92-B51F-B9088D2FCE52",
-          "name" : "Note Taking"
+          "display" : "LC27G7xT",
+          "id" : "ACB1173B-24A5-47E7-B3E6-02E3AA93456C",
+          "name" : "NOTES"
+        },
+        {
+          "appToFocus" : {
+            "bundleIdentifier" : "com.microsoft.Outlook",
+            "iconPath" : "/Applications/Microsoft Outlook.app/Contents/Resources/Outlook_macOS.icns",
+            "name" : "Microsoft Outlook"
+          },
+          "apps" : [
+            {
+              "bundleIdentifier" : "com.microsoft.Outlook",
+              "iconPath" : "/Applications/Microsoft Outlook.app/Contents/Resources/Outlook_macOS.icns",
+              "name" : "Microsoft Outlook"
+            },
+            {
+              "bundleIdentifier" : "com.apple.iCal",
+              "iconPath" : "/System/Applications/Calendar.app/Contents/Resources/AppIcon.icns",
+              "name" : "Calendar"
+            }
+          ],
+          "display" : "PA248",
+          "id" : "D83E202B-4E93-4346-8CE3-D52B502E1A18",
+          "name" : "COMMS"
+        },
+        {
+          "appToFocus" : {
+            "bundleIdentifier" : "ru.keepcoder.Telegram",
+            "iconPath" : "/Applications/Telegram.app/Contents/Resources/AppIcon.icns",
+            "name" : "Telegram"
+          },
+          "apps" : [
+            {
+              "bundleIdentifier" : "com.google.Chrome",
+              "iconPath" : "/Applications/Google Chrome.app/Contents/Resources/app.icns",
+              "name" : "Google Chrome"
+            },
+            {
+              "bundleIdentifier" : "ru.keepcoder.Telegram",
+              "iconPath" : "/Applications/Telegram.app/Contents/Resources/AppIcon.icns",
+              "name" : "Telegram"
+            }
+          ],
+          "display" : "PA248",
+          "id" : "D4B54A3A-DC96-428F-8CC2-32D0CC09329E",
+          "name" : "PERSONAL"
+        },
+        {
+          "appToFocus" : {
+            "bundleIdentifier" : "com.tinyspeck.slackmacgap",
+            "iconPath" : "/Applications/Slack.app/Contents/Resources/electron.icns",
+            "name" : "Slack"
+          },
+          "apps" : [
+            {
+              "bundleIdentifier" : "com.tinyspeck.slackmacgap",
+              "iconPath" : "/Applications/Slack.app/Contents/Resources/electron.icns",
+              "name" : "Slack"
+            }
+          ],
+          "display" : "Built-in Retina Display",
+          "id" : "AB951692-7FAC-4661-B20A-0939FAEC24C6",
+          "name" : "SLACK"
+        },
+        {
+          "appToFocus" : {
+            "bundleIdentifier" : "com.spotify.client",
+            "iconPath" : "/Applications/Spotify.app/Contents/Resources/AppIcon.icns",
+            "name" : "Spotify"
+          },
+          "apps" : [
+            {
+              "bundleIdentifier" : "com.spotify.client",
+              "iconPath" : "/Applications/Spotify.app/Contents/Resources/AppIcon.icns",
+              "name" : "Spotify"
+            }
+          ],
+          "display" : "Built-in Retina Display",
+          "id" : "EA5B0214-957F-4F6F-8CEA-B5607FF88D7D",
+          "name" : "MEDIA"
         }
       ]
     }

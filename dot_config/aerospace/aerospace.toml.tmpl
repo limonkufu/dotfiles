@@ -1,0 +1,205 @@
+config-version = 2
+
+after-startup-command = [
+    'exec-and-forget borders active_color=0xffec7505 inactive_color=0xff494d64 width=4.0',
+
+    # The watcher applies a baseline only when the physical monitor signature
+    # changes. Ordinary startup, focus, and workspace changes never relayout.
+    'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/display-topology-watcher.sh',
+]
+
+# AeroSpace is intentionally launched manually.
+start-at-login = false
+auto-reload-config = true
+
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+
+accordion-padding = 44
+default-root-container-layout = 'accordion'
+default-root-container-orientation = 'auto'
+
+on-focused-monitor-changed = []
+on-focus-changed = []
+
+# FlashSpace implements virtual spaces by hiding whole applications. AeroSpace
+# must not automatically undo those hides.
+automatically-unhide-macos-hidden-apps = false
+
+persistent-workspaces = [
+    'WEB', 'DEV', 'AI', 'DOCS', 'IAM', 'NOTES', 'PERSONAL', 'COMMS',
+    'SLACK', 'MEDIA', 'TMP',
+]
+
+on-mode-changed = []
+focus-follows-mouse.enabled = false
+key-mapping.preset = 'qwerty'
+
+[workspace-to-monitor-force-assignment]
+WEB = ['LC27G7xT', 'DELL U3824DW', 'secondary', 1]
+DEV = ['LC27G7xT', 'DELL U3824DW', 'secondary', 1]
+AI = ['PA248', 'DELL U3824DW', 'secondary', 1]
+DOCS = ['PA248', 'DELL U3824DW', 'secondary', 1]
+IAM = ['LC27G7xT', 'DELL U3824DW', 'secondary', 1]
+NOTES = ['LC27G7xT', 'DELL U3824DW', 'secondary', 1]
+
+PERSONAL = ['PA248', '^built-in retina display$', 'DELL U3824DW', 1]
+COMMS = ['PA248', 'DELL U3824DW', '^built-in retina display$', 1]
+SLACK = ['DELL U3824DW', '^built-in retina display$', 1]
+MEDIA = ['DELL U3824DW', '^built-in retina display$', 1]
+
+# A transient two-window workspace: Dell at work, LC27 at home.
+TMP = ['DELL U3824DW', 'LC27G7xT', 'secondary', 1]
+
+[gaps]
+inner.horizontal = 12
+inner.vertical = 12
+# The ultrawide benefits from a wider visual gutter. AeroSpace supports
+# monitor-specific outer gaps, while accordion padding itself is global.
+outer.left = [{ monitor."DELL U3824DW" = 24 }, 12]
+outer.right = [{ monitor."DELL U3824DW" = 24 }, 12]
+outer.bottom = 12
+outer.top = 10
+
+# Picture-in-Picture and transient system utilities float. Matching uses the
+# current v0.21 composable callback syntax and exact bundle identifiers.
+[[on-window-detected]]
+if = 'test %{window-title} ~= "Picture-in-Picture"'
+check-further-callbacks = true
+run = 'layout floating'
+
+[[on-window-detected]]
+if = 'test %{app-bundle-id} = com.raycast.macos'
+check-further-callbacks = true
+run = 'layout floating'
+
+[[on-window-detected]]
+if = 'test %{app-bundle-id} = pl.wojciechkulik.FlashSpace'
+check-further-callbacks = true
+run = 'layout floating'
+
+[[on-window-detected]]
+if = 'test %{app-bundle-id} = com.apple.finder'
+check-further-callbacks = true
+run = 'layout floating'
+
+[[on-window-detected]]
+if = 'test %{app-bundle-id} = com.apple.systempreferences'
+check-further-callbacks = true
+run = 'layout floating'
+
+[[on-window-detected]]
+if = 'test %{app-bundle-id} = com.apple.Passwords'
+check-further-callbacks = true
+run = 'layout floating'
+
+[[on-window-detected]]
+if = 'test %{app-bundle-id} = com.bitwarden.desktop'
+check-further-callbacks = true
+run = 'layout floating'
+
+[[on-window-detected]]
+if = 'test %{app-bundle-id} = com.cisco.secureclient.gui'
+check-further-callbacks = true
+run = 'layout floating'
+
+[[on-window-detected]]
+if = 'test %{app-bundle-id} = com.apple.Preview'
+check-further-callbacks = true
+run = 'layout floating'
+
+[[on-window-detected]]
+if = 'test %{app-bundle-id} = us.zoom.xos'
+check-further-callbacks = true
+run = 'layout floating'
+
+[[on-window-detected]]
+if = 'true'
+run = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/route-window.sh'
+
+[mode.main.binding]
+# Layout and window state
+alt-slash = 'layout tiles horizontal vertical'
+alt-comma = 'layout accordion horizontal vertical'
+alt-ctrl-f = 'layout floating tiling'
+
+# Directional focus
+alt-h = 'focus --ignore-floating --boundaries all-monitors-outer-frame left'
+alt-j = 'focus --ignore-floating --boundaries all-monitors-outer-frame down'
+alt-k = 'focus --ignore-floating --boundaries all-monitors-outer-frame up'
+alt-l = 'focus --ignore-floating --boundaries all-monitors-outer-frame right'
+
+# Cycle through the workspace tree, including hidden accordion members.
+alt-leftSquareBracket = 'focus --ignore-floating --wrap-around dfs-prev'
+alt-rightSquareBracket = 'focus --ignore-floating --wrap-around dfs-next'
+
+# Directional movement
+alt-shift-h = 'move left'
+alt-shift-j = 'move down'
+alt-shift-k = 'move up'
+alt-shift-l = 'move right'
+
+# Resize
+alt-minus = 'resize smart -50'
+alt-equal = 'resize smart +50'
+
+# Semantic contexts. Option-3 remains intentionally unused because of the
+# active Karabiner #/GBP mapping.
+alt-1 = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/switch-context.sh WEB' # open web
+alt-2 = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/switch-context.sh DEV'
+alt-4 = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/switch-context.sh COMMS'
+alt-5 = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/switch-context.sh NOTES'
+alt-6 = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/switch-context.sh PERSONAL'
+alt-7 = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/switch-context.sh AI'
+alt-8 = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/switch-context.sh SLACK'
+alt-9 = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/switch-context.sh MEDIA'
+alt-d = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/switch-context.sh DOCS'
+alt-i = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/switch-context.sh IAM'
+
+# Temporary pairing. Add follows the window into TMP; restore returns every
+# tracked window to the exact workspace it came from.
+alt-0 = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/tmp-workspace.sh open'
+alt-shift-0 = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/tmp-workspace.sh add'
+ctrl-alt-0 = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/tmp-workspace.sh restore'
+
+# Move the focused window to the matching semantic context and follow it.
+# Option-3 remains unused for the Karabiner #/GBP mapping.
+alt-shift-1 = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/move-to-context.sh WEB'
+alt-shift-2 = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/move-to-context.sh DEV'
+alt-shift-4 = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/move-to-context.sh COMMS'
+alt-shift-5 = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/move-to-context.sh NOTES'
+alt-shift-6 = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/move-to-context.sh PERSONAL'
+alt-shift-7 = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/move-to-context.sh AI'
+alt-shift-8 = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/move-to-context.sh SLACK'
+alt-shift-9 = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/move-to-context.sh MEDIA'
+alt-shift-d = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/move-to-context.sh DOCS'
+alt-shift-i = 'exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/move-to-context.sh IAM'
+
+# Move a window between physical monitors. FlashSpace owns Option-Tab and
+# Option-Shift-Tab, so neither is bound here.
+ctrl-alt-left = 'move-node-to-monitor --focus-follows-window --wrap-around left'
+ctrl-alt-down = 'move-node-to-monitor --focus-follows-window --wrap-around down'
+ctrl-alt-up = 'move-node-to-monitor --focus-follows-window --wrap-around up'
+ctrl-alt-right = 'move-node-to-monitor --focus-follows-window --wrap-around right'
+
+alt-shift-semicolon = 'mode service'
+
+[mode.service.binding]
+esc = ['reload-config', 'mode main']
+q = 'mode main'
+a = ['exec-and-forget /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/reset-context-layout.sh', 'mode main']
+r = ['flatten-workspace-tree', 'mode main']
+b = ['balance-sizes', 'mode main']
+e = ['enable toggle', 'mode main']
+f = ['layout floating tiling', 'mode main']
+x = ['fullscreen --no-outer-gaps', 'mode main']
+
+h = ['join-with left', 'layout accordion vertical', 'mode main']
+j = ['join-with down', 'layout accordion vertical', 'mode main']
+k = ['join-with up', 'layout accordion vertical', 'mode main']
+l = ['join-with right', 'layout accordion vertical', 'mode main']
+
+shift-h = ['swap left', 'mode main']
+shift-j = ['swap down', 'mode main']
+shift-k = ['swap up', 'mode main']
+shift-l = ['swap right', 'mode main']

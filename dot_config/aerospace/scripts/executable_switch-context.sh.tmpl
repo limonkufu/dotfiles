@@ -1,0 +1,47 @@
+#!/bin/bash
+set -eu
+
+context="${1:-}"
+case "$context" in
+  WEB|DEV|AI|DOCS|IAM|NOTES|PERSONAL|COMMS|SLACK|MEDIA)
+    ;;
+  *)
+    exit 0
+    ;;
+esac
+
+aerospace_bin="/opt/homebrew/bin/aerospace"
+flashspace_bin="/opt/homebrew/bin/flashspace"
+scripts_dir="{{ .chezmoi.homeDir }}/.config/aerospace/scripts"
+profile="$($flashspace_bin get-profile 2>/dev/null || true)"
+
+case "$profile" in
+  Home|Default)
+    ;;
+  *)
+    exit 0
+    ;;
+esac
+
+target_context="$context"
+flashspace_context="$context"
+if [ "$profile" = "Default" ] && [ "$context" = "SLACK" ]; then
+  target_context="COMMS"
+  flashspace_context="COMMS"
+fi
+
+# Entering a work context migrates the shared tool set. The move operation is
+# deliberately layout-neutral: AeroSpace inserts the windows into the existing
+# tree and the user's subsequent resizing or rearrangement remains authoritative.
+case "$target_context" in
+  DEV|AI|DOCS|IAM)
+    /bin/bash "$scripts_dir/move-work-tools.sh" "$target_context" >/dev/null 2>&1 || true
+    ;;
+esac
+
+"$aerospace_bin" workspace -- "$target_context"
+
+current_flashspace_workspace="$($flashspace_bin get-workspace 2>/dev/null || true)"
+if [ "$current_flashspace_workspace" != "$flashspace_context" ]; then
+  "$flashspace_bin" workspace --name "$flashspace_context"
+fi

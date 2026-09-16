@@ -1,0 +1,58 @@
+#!/bin/bash
+set -eu
+
+# This script owns placement only. It must never flatten, balance, resize, or
+# otherwise reinterpret a workspace layout.
+target="${1:-}"
+case "$target" in
+  DEV|AI|DOCS|IAM)
+    ;;
+  *)
+    exit 2
+    ;;
+esac
+
+aerospace_bin="/opt/homebrew/bin/aerospace"
+state_dir="{{ .chezmoi.homeDir }}/.config/aerospace/state"
+tmp_state="$state_dir/tmp-windows.tsv"
+lock_file="$state_dir/move-work-tools.lock"
+snapshot=""
+
+/bin/mkdir -p "$state_dir"
+if ! /usr/bin/shlock -f "$lock_file" -p $$; then
+  exit 0
+fi
+trap '/bin/rm -f "$snapshot" "$lock_file"' EXIT HUP INT TERM
+
+snapshot="$(/usr/bin/mktemp "$state_dir/.move-work-tools.XXXXXX")"
+"$aerospace_bin" list-windows --all --json \
+  --format '%{window-id} %{app-bundle-id} %{workspace}' 2>/dev/null \
+  | /usr/bin/jq -r '
+      .[]
+      | select(."app-bundle-id" == "com.openai.codex"
+          or ."app-bundle-id" == "com.anthropic.claudefordesktop"
+          or ."app-bundle-id" == "app.supabit.supacode"
+          or ."app-bundle-id" == "com.mitchellh.ghostty"
+          or ."app-bundle-id" == "dev.zed.Zed"
+          or ."app-bundle-id" == "com.microsoft.VSCode"
+          or ."app-bundle-id" == "dev.warp.Warp-Stable"
+          or ."app-bundle-id" == "com.cmuxterm.app")
+      | [."window-id", .workspace]
+      | @tsv
+    ' >"$snapshot"
+
+while IFS=$'\t' read -r candidate_id workspace; do
+  [ -n "$candidate_id" ] || continue
+
+  # A window borrowed into TMP remains there until TMP restores it.
+  if [ "$workspace" = "TMP" ] && [ -f "$tmp_state" ] && \
+    /usr/bin/awk -F '\t' -v id="$candidate_id" \
+      '$1 == id { found = 1 } END { exit !found }' "$tmp_state"; then
+    continue
+  fi
+
+  if [ "$workspace" != "$target" ]; then
+    "$aerospace_bin" move-node-to-workspace --window-id "$candidate_id" -- "$target" \
+      >/dev/null 2>&1 || true
+  fi
+done <"$snapshot"

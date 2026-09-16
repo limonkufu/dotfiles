@@ -1,0 +1,49 @@
+#!/bin/bash
+set -eu
+
+# FlashSpace owns the selected virtual context. This callback mirrors that
+# selection into AeroSpace and, for work contexts, migrates the shared tools.
+# It does not enforce or reset a layout.
+flashspace_workspace="${1:-${WORKSPACE:-}}"
+profile="$(/opt/homebrew/bin/flashspace get-profile 2>/dev/null || true)"
+scripts_dir="{{ .chezmoi.homeDir }}/.config/aerospace/scripts"
+
+case "$profile" in
+  Home|Default)
+    ;;
+  *)
+    exit 0
+    ;;
+esac
+
+case "$flashspace_workspace" in
+  WEB|DEV|AI|DOCS|IAM|NOTES|PERSONAL|COMMS|SLACK|MEDIA)
+    aerospace_workspace="$flashspace_workspace"
+    ;;
+  Dev)
+    aerospace_workspace="DEV"
+    ;;
+  Comms)
+    aerospace_workspace="COMMS"
+    ;;
+  "Note Taking")
+    aerospace_workspace="NOTES"
+    ;;
+  Personal)
+    aerospace_workspace="PERSONAL"
+    ;;
+  *)
+    exit 0
+    ;;
+esac
+
+case "$aerospace_workspace" in
+  DEV|AI|DOCS|IAM)
+    /bin/bash "$scripts_dir/move-work-tools.sh" "$aerospace_workspace" >/dev/null 2>&1 || true
+    ;;
+esac
+
+focused_workspace="$(/opt/homebrew/bin/aerospace list-workspaces --focused 2>/dev/null || true)"
+if [ "$focused_workspace" != "$aerospace_workspace" ]; then
+  /opt/homebrew/bin/aerospace workspace -- "$aerospace_workspace"
+fi

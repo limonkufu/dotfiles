@@ -1,0 +1,93 @@
+{
+  "version": 3,
+  "lines": [
+    [
+      {
+        "id": "0f5f37de-f911-44a6-b810-c063b66bbf58",
+        "type": "current-working-dir",
+        "color": "brightMagenta",
+        "metadata": {
+          "segments": "1"
+        }
+      },
+      {
+        "id": "1315701f-ec5f-40b3-9555-2755b4d04696",
+        "type": "context-bar",
+        "backgroundColor": "bgWhite",
+        "rawValue": true,
+        "merge": "no-padding",
+        "metadata": {
+          "display": "slider"
+        }
+      },
+      {
+        "id": "04659ac7-1458-462f-b12a-d1ba6daf8f1d",
+        "type": "compaction-counter",
+        "backgroundColor": "bgBrightBlue",
+        "metadata": {
+          "nerdFont": "true"
+        }
+      },
+      {
+        "id": "c285c21e-edb2-4958-9f81-148633320c52",
+        "type": "git-branch",
+        "backgroundColor": "bgCyan",
+        "merge": "no-padding"
+      },
+      {
+        "id": "46e2acaf-b742-4d8f-8989-b90f7147ad75",
+        "type": "git-clean-status",
+        "backgroundColor": "bgBlue",
+        "merge": true
+      },
+      {
+        "id": "ff45709e-582e-4270-a939-a741e4b698b4",
+        "type": "git-ahead-behind",
+        "backgroundColor": "bgBrightGreen",
+        "merge": "no-padding"
+      },
+      {
+        "id": "9d5aca81-36a6-4f62-a4e6-fe3f568d87cc",
+        "type": "git-worktree",
+        "backgroundColor": "bgBrightRed",
+        "rawValue": false,
+        "metadata": {
+          "hideNoGit": "false"
+        }
+      },
+      {
+        "id": "34b2dccc-457f-46fc-b49d-dee38b1b8751",
+        "type": "free-memory",
+        "backgroundColor": "bgBrightRed"
+      }
+    ]
+  ],
+  "flexMode": "full-minus-40",
+  "compactThreshold": 60,
+  "colorLevel": 3,
+  "defaultPadding": " ",
+  "inheritSeparatorColors": false,
+  "globalBold": false,
+  "gitCacheTtlSeconds": 5,
+  "minimalistMode": false,
+  "powerline": {
+    "enabled": true,
+    "separators": [
+      ""
+    ],
+    "separatorInvertBackground": [
+      false
+    ],
+    "startCaps": [],
+    "endCaps": [
+      ""
+    ],
+    "theme": "catppuccin",
+    "autoAlign": true,
+    "continueThemeAcrossLines": true
+  },
+  "installation": {
+    "method": "pinned",
+    "installedVersion": "2.2.19"
+  }
+}

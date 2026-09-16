@@ -1,0 +1,123 @@
+#!/bin/bash
+set -eu
+
+bundle_id="${1:-}"
+window_id="${2:-${AEROSPACE_WINDOW_ID:-}}"
+aerospace_bin="/opt/homebrew/bin/aerospace"
+scripts_dir="{{ .chezmoi.homeDir }}/.config/aerospace/scripts"
+state_dir="{{ .chezmoi.homeDir }}/.config/aerospace/state"
+tmp_state="$state_dir/tmp-windows.tsv"
+
+if [ -z "$bundle_id" ] && [ -n "$window_id" ]; then
+  bundle_id="$($aerospace_bin echo --window-id "$window_id" -- '%{app-bundle-id}' 2>/dev/null || true)"
+fi
+if [ -z "$bundle_id" ] || [ -z "$window_id" ]; then
+  exit 0
+fi
+
+current_workspace="$($aerospace_bin echo --window-id "$window_id" -- '%{workspace}' 2>/dev/null || true)"
+if [ "$current_workspace" = "TMP" ] && [ -f "$tmp_state" ] && \
+  /usr/bin/awk -F '\t' -v id="$window_id" \
+    '$1 == id { found = 1 } END { exit !found }' "$tmp_state"; then
+  exit 0
+fi
+
+profile="${AEROSPACE_PROFILE_OVERRIDE:-}"
+if [ -z "$profile" ]; then
+  profile="$(/opt/homebrew/bin/flashspace get-profile 2>/dev/null || true)"
+fi
+case "$profile" in
+  Home|Default)
+    ;;
+  *)
+    exit 0
+    ;;
+esac
+
+target=""
+move_shared_tools="no"
+
+case "$bundle_id" in
+  com.google.Chrome)
+    target="$(/bin/bash "$scripts_dir/chrome-context.sh" get "$window_id")"
+    if [ -z "$target" ]; then
+      target="$(/bin/bash "$scripts_dir/chrome-context.sh" classify "$window_id")"
+    fi
+    if [ -z "$target" ]; then
+      case "$current_workspace" in
+        WEB|DEV|AI|DOCS|IAM|NOTES|PERSONAL|COMMS|SLACK|MEDIA)
+          target="$current_workspace"
+          ;;
+        *)
+          target="DEV"
+          ;;
+      esac
+    fi
+    /bin/bash "$scripts_dir/chrome-context.sh" set "$window_id" "$target"
+    ;;
+
+  com.openai.codex|com.anthropic.claudefordesktop|app.supabit.supacode|com.mitchellh.ghostty|dev.zed.Zed|com.microsoft.VSCode|dev.warp.Warp-Stable|com.cmuxterm.app)
+    focused_workspace="$($aerospace_bin list-workspaces --focused 2>/dev/null || true)"
+    case "$focused_workspace" in
+      DEV|AI|DOCS|IAM)
+        target="$focused_workspace"
+        ;;
+      *)
+        case "$current_workspace" in
+          DEV|AI|DOCS|IAM)
+            target="$current_workspace"
+            ;;
+          *)
+            target="DEV"
+            ;;
+        esac
+        ;;
+    esac
+    move_shared_tools="yes"
+    ;;
+
+  app.zen-browser.zen|com.apple.Safari)
+    target="WEB"
+    ;;
+  md.obsidian)
+    target="NOTES"
+    ;;
+  ru.keepcoder.Telegram)
+    target="PERSONAL"
+    ;;
+  com.microsoft.Outlook|com.apple.iCal|us.zoom.xos)
+    target="COMMS"
+    ;;
+  com.tinyspeck.slackmacgap)
+    if [ "$profile" = "Default" ]; then
+      target="COMMS"
+    else
+      target="SLACK"
+    fi
+    ;;
+  com.spotify.client|org.videolan.vlc)
+    target="MEDIA"
+    ;;
+  *)
+    if [ "$profile" = "Default" ]; then
+      # At work, uncategorised apps join the Dell's main development context.
+      target="DEV"
+    fi
+    ;;
+esac
+
+if [ -z "$target" ]; then
+  exit 0
+fi
+
+if [ "$current_workspace" != "$target" ]; then
+  "$aerospace_bin" move-node-to-workspace --window-id "$window_id" -- "$target"
+fi
+
+# A newly opened shared tool pulls its peers into the active work context, as
+# requested. Neither this route nor the group migration enforces a layout;
+# AeroSpace inserts the windows into the existing tiling tree.
+if [ "$move_shared_tools" = "yes" ] && \
+  [ "${AEROSPACE_DEFER_SHARED_TOOL_MIGRATION:-0}" != "1" ]; then
+  /bin/bash "$scripts_dir/move-work-tools.sh" "$target" >/dev/null 2>&1 || true
+fi

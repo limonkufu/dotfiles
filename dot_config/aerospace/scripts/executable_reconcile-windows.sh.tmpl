@@ -1,0 +1,62 @@
+#!/bin/bash
+set -eu
+
+aerospace_bin="/opt/homebrew/bin/aerospace"
+flashspace_bin="/opt/homebrew/bin/flashspace"
+scripts_dir="{{ .chezmoi.homeDir }}/.config/aerospace/scripts"
+state_dir="{{ .chezmoi.homeDir }}/.config/aerospace/state"
+lock_file="$state_dir/reconcile-windows.lock"
+snapshot=""
+
+/bin/mkdir -p "$state_dir"
+if ! /usr/bin/shlock -f "$lock_file" -p $$; then
+  exit 0
+fi
+trap '/bin/rm -f "$snapshot" "$lock_file"' EXIT HUP INT TERM
+
+profile="$($flashspace_bin get-profile 2>/dev/null || true)"
+case "$profile" in
+  Home|Default)
+    ;;
+  *)
+    exit 0
+    ;;
+esac
+
+snapshot="$(/usr/bin/mktemp "$state_dir/.reconcile-windows.XXXXXX")"
+"$aerospace_bin" list-windows --all --json \
+  --format '%{window-id} %{app-bundle-id}' 2>/dev/null \
+  | /usr/bin/jq -r '.[] | [."window-id", ."app-bundle-id"] | @tsv' >"$snapshot"
+
+while IFS=$'\t' read -r candidate_id bundle_id; do
+  [ -n "$candidate_id" ] || continue
+  [ -n "$bundle_id" ] || continue
+
+  AEROSPACE_PROFILE_OVERRIDE="$profile" \
+  AEROSPACE_DEFER_SHARED_TOOL_MIGRATION=1 \
+    /bin/bash "$scripts_dir/route-window.sh" "$bundle_id" "$candidate_id" || true
+done <"$snapshot"
+
+active_workspace="$($flashspace_bin get-workspace 2>/dev/null || true)"
+case "$active_workspace" in
+  DEV|AI|DOCS|IAM)
+    shared_tools_target="$active_workspace"
+    ;;
+  Dev)
+    shared_tools_target="DEV"
+    ;;
+  *)
+    shared_tools_target="DEV"
+    ;;
+esac
+
+/bin/bash "$scripts_dir/move-work-tools.sh" "$shared_tools_target" >/dev/null 2>&1 || true
+
+# Reconciliation is the topology baseline: it is called on a physical
+# Home/Office topology change, never on ordinary startup, focus, or virtual
+# workspace switches. This is intentionally one of only two layout entrypoints;
+# the other is the user's explicit reset command.
+for workspace in WEB DEV AI DOCS IAM NOTES PERSONAL COMMS SLACK MEDIA; do
+  AEROSPACE_PROFILE_OVERRIDE="$profile" \
+    /bin/bash "$scripts_dir/apply-context-layout.sh" "$workspace" >/dev/null 2>&1 || true
+done

@@ -1,0 +1,3 @@
+#!/bin/bash
+# Compatibility wrapper for older callbacks and manual commands.
+exec /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/apply-context-layout.sh "$@"

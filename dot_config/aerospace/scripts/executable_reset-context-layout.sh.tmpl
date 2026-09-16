@@ -1,0 +1,13 @@
+#!/bin/bash
+set -eu
+
+# Explicit escape hatch: this is the only ordinary-workflow command that asks
+# the layout policy to flatten, group, balance, and resize the current context.
+aerospace_bin="/opt/homebrew/bin/aerospace"
+workspace="$($aerospace_bin list-workspaces --focused 2>/dev/null || true)"
+
+case "$workspace" in
+  WEB|DEV|AI|DOCS|IAM|NOTES|PERSONAL|COMMS|SLACK|MEDIA|TMP)
+    /bin/bash {{ .chezmoi.homeDir }}/.config/aerospace/scripts/apply-context-layout.sh "$workspace"
+    ;;
+esac

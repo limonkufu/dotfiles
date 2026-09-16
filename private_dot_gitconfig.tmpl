@@ -1,0 +1,35 @@
+[commit]
+	gpgsign = true
+[user]
+	email = {{ .personalEmail }}
+	name = Ugur Yilmaz
+	signingkey = sh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBubuW8jrT28DJlIrABBM9BMMGWeoMge7HY/Xdn6D9/z
+[core]
+	editor = nvim
+[gpg]
+	program = /opt/homebrew/bin/gpg
+	format = ssh
+[credential "https://github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[safe]
+	directory = /data/*
+[init]
+	defaultBranch = main
+[gitbutler]
+	aiModelProvider = openai
+# Personal projects
+[includeIf "gitdir:~/dev/personal/"]
+path = ~/.config/git/personal.gitconfig
+
+# Work projects
+[includeIf "gitdir:~/dev/work/"]
+path = ~/.config/git/work.gitconfig
