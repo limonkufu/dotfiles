@@ -1,6 +1,18 @@
-{{- $personalEmail := promptStringOnce . "personalEmail" "Personal git email" -}}
+{{- /* Asked once per Mac by `chezmoi init`. The lists match .chezmoidata.yaml. */ -}}
+{{- $groups := list "kubernetes" "containers" "languages" "media" "delivery" "jira" "git-extras" "scanners" "claude" "codex" "other-ai" "agent-terminals" "zed" "vscode" "apps" "windows" "personal" "misc" -}}
+{{- $profile := promptChoiceOnce . "profile" "Profile for this Mac" (list "work" "hybrid") "work" -}}
+{{- $default := $groups -}}
+{{- if eq $profile "work" -}}
+{{-   $default = list "kubernetes" "containers" "languages" "jira" "git-extras" "scanners" "claude" "codex" "zed" -}}
+{{- end -}}
+{{- $picked := promptMultichoiceOnce . "groups" "Groups to install" $groups $default -}}
+{{- $curlUrl := promptStringOnce . "claudeCurlUrl" "Apps Script URL Claude may curl without asking (blank for none)" "" -}}
 {{- $workEmail := promptStringOnce . "workEmail" "Work git email" -}}
-
 [data]
-    personalEmail = {{ $personalEmail | quote }}
+    profile = {{ $profile | quote }}
+    groups = {{ $picked | toJson }}
     workEmail = {{ $workEmail | quote }}
+    claudeCurlUrl = {{ $curlUrl | quote }}
+{{- if eq $profile "hybrid" }}
+    personalEmail = {{ promptStringOnce . "personalEmail" "Personal git email" | quote }}
+{{- end }}

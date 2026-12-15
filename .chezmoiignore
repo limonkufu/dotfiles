@@ -1,6 +1,61 @@
 README.md
 LICENSE
-Brewfile
 bootstrap.sh
-packages
-scripts
+
+# Private, and this repo is public: copied between Macs by hand (see README.md).
+.claude/CLAUDE.md
+.config/nushell/aliases/jira-cli.nu
+.config/nushell/scripts/set-env.nu
+# Saved window state, which includes window titles.
+.rift
+
+{{ if ne .chezmoi.os "darwin" }}
+.chezmoiscripts/**
+{{ end }}
+
+# Configs follow the groups this Mac picked (see .chezmoidata.yaml).
+{{ if not (has "windows" .groups) }}
+.config/aerospace
+.config/borders
+.config/flashspace
+.config/karabiner
+.config/omniwm
+.config/rift
+.config/sketchybar
+{{ end }}
+{{ if not (has "agent-terminals" .groups) }}
+.claude/skills/supacode-cli
+.claude/skills/supacode-deeplinks
+.config/cmux
+{{ end }}
+{{ if not (has "claude" .groups) }}
+.claude
+.config/ccstatusline
+{{ end }}
+{{ if not (has "codex" .groups) }}
+.codex
+{{ end }}
+{{ if not (has "other-ai" .groups) }}
+.copilot
+{{ end }}
+{{ if not (has "git-extras" .groups) }}
+.config/lazygit
+{{ end }}
+{{ if not (has "kubernetes" .groups) }}
+.config/nushell/scripts/awse.nu
+{{ end }}
+{{ if not (has "misc" .groups) }}
+.config/mole
+.config/wezterm
+.config/zellij
+.config/zen.toml
+{{ end }}
+
+{{ if eq .profile "work" }}
+# One identity, set globally in .gitconfig.
+.config/git/personal.gitconfig
+.config/git/work.gitconfig
+# Links into ~/.agents/skills, which this repo does not install.
+.claude/skills/improve-codebase-architecture
+.claude/skills/supabase-postgres-best-practices
+{{ end }}

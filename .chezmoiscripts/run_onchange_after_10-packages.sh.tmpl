@@ -1,0 +1,9 @@
+#!/bin/bash
+# The rendered Brewfile is part of this script, so changing a package or a group re-runs it.
+set -uo pipefail
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# A non-zero exit leaves this script pending, so the next `chezmoi apply` retries it.
+brew bundle install --no-upgrade --file=/dev/stdin <<'BREWFILE'
+{{ includeTemplate "Brewfile" . }}
+BREWFILE

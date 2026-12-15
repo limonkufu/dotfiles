@@ -1,30 +1,17 @@
-#! /usr/bin/env bash
+#!/bin/bash
+# Set up a new Mac: Homebrew, then chezmoi, which installs everything else.
+set -euo pipefail
 
-DIR=$(dirname "$0")
-cd "$DIR"
+BREW=/opt/homebrew/bin/brew
 
-. scripts/functions.sh
-
-info "Prompting for sudo password..."
-if sudo -v; then
-    # Keep-alive: update existing `sudo` time stamp until `setup.sh` has finished
-    while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
-    success "Sudo credentials updated."
-else
-    error "Failed to obtain sudo credentials."
+# The Homebrew installer also installs the Xcode command line tools.
+if [ ! -x "$BREW" ]; then
+	/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
+eval "$("$BREW" shellenv)"
 
+command -v chezmoi >/dev/null || brew install chezmoi
 
-info "Installing XCode command line tools..."
-if xcode-select --print-path &>/dev/null; then
-    success "XCode command line tools already installed."
-elif xcode-select --install &>/dev/null; then
-    success "Finished installing XCode command line tools."
-else
-    error "Failed to install XCode command line tools."
-fi
-
-# Package control must be executed first in order for the rest to work
-./packages/setup.sh
-
-success "Finished installing Dotfiles"
+# HTTPS, because a new Mac has no SSH keys yet. --keep-going so that one failed
+# package does not stop the later steps; `chezmoi apply` retries what failed.
+chezmoi init --apply --keep-going https://github.com/limonkufu/dotfiles.git

@@ -1,0 +1,24 @@
+{
+  "effortLevel": "xhigh",
+  "enabledPlugins": {
+    "superpowers@superpowers-marketplace": true
+  },
+  "extraKnownMarketplaces": {
+    "superpowers-marketplace": {
+      "source": {
+        "repo": "obra/superpowers-marketplace",
+        "source": "github"
+      }
+    }
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "bash": "[ ! -f '{{ .chezmoi.homeDir }}/.copilot/hooks/herdr-agent-state.sh' ] || bash '{{ .chezmoi.homeDir }}/.copilot/hooks/herdr-agent-state.sh'",
+        "timeoutSec": 10,
+        "type": "command"
+      }
+    ]
+  },
+  "model": "gpt-5.5"
+}

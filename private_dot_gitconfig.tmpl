@@ -1,11 +1,16 @@
 [commit]
 	gpgsign = true
 [user]
+{{- if eq .profile "work" }}
+	email = {{ .workEmail }}
+	signingkey = ~/.ssh/id_ed25519.pub
+{{- else }}
 	email = {{ .personalEmail }}
-	name = Ugur Yilmaz
 	signingkey = key::ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBubuW8jrT28DJlIrABBM9BMMGWeoMge7HY/Xdn6D9/z
+{{- end }}
+	name = Ugur Yilmaz
 [core]
-	editor = nvim
+	editor = {{ if has "zed" .groups }}zed --wait{{ else }}nvim{{ end }}
 [gpg]
 	program = /opt/homebrew/bin/gpg
 	format = ssh
@@ -26,6 +31,10 @@
 	defaultBranch = main
 [gitbutler]
 	aiModelProvider = openai
+{{- if eq .profile "work" }}
+[gpg "ssh"]
+	allowedSignersFile = ~/.ssh/allowed_signers_work
+{{- else }}
 # Personal projects
 [includeIf "gitdir:~/dev/personal/"]
 path = ~/.config/git/personal.gitconfig
@@ -33,3 +42,7 @@ path = ~/.config/git/personal.gitconfig
 # Work projects
 [includeIf "gitdir:~/dev/work/"]
 path = ~/.config/git/work.gitconfig
+{{- end }}
+[credential "https://gitlab.com"]
+	helper =
+	helper = !/opt/homebrew/bin/glab auth git-credential

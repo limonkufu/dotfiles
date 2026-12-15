@@ -6,10 +6,17 @@ export PATH="$HOME/bin:$PATH";
 # Load the shell dotfiles, and then some:
 # * ~/.path can be used to extend `$PATH`.
 # * ~/.extra can be used for other settings you don’t want to commit.
-for file in ~/.{path,bash_prompt,exports,aliases,functions,extra}; do
+# An array, because braces and ~ do not expand in a plain assignment.
+# Aliases and functions are interactive only: .functions overrides `diff`.
+if [[ $- == *i* ]]; then
+	__dotfiles=(~/.{path,bash_prompt,exports,aliases,functions,extra});
+else
+	__dotfiles=(~/.{path,exports,extra});
+fi;
+for file in "${__dotfiles[@]}"; do
 	[ -r "$file" ] && [ -f "$file" ] && source "$file";
 done;
-unset file;
+unset file __dotfiles;
 
 # Case-insensitive globbing (used in pathname expansion)
 shopt -s nocaseglob;
@@ -28,16 +35,17 @@ for option in autocd globstar; do
 done;
 
 # Add tab completion for many Bash commands
-if which brew &> /dev/null && [ -r "$(brew --prefix)/etc/profile.d/bash_completion.sh" ]; then
+if [[ $- == *i* ]] && [ -r /opt/homebrew/etc/profile.d/bash_completion.sh ]; then
 	# Ensure existing Homebrew v1 completions continue to work
-	export BASH_COMPLETION_COMPAT_DIR="$(brew --prefix)/etc/bash_completion.d";
-	source "$(brew --prefix)/etc/profile.d/bash_completion.sh";
-elif [ -f /etc/bash_completion ]; then
+	export BASH_COMPLETION_COMPAT_DIR=/opt/homebrew/etc/bash_completion.d;
+	source /opt/homebrew/etc/profile.d/bash_completion.sh;
+elif [[ $- == *i* ]] && [ -f /etc/bash_completion ]; then
 	source /etc/bash_completion;
 fi;
 
 # Set Homebrew Env Variables
-eval "$(brew shellenv)"
+[ -s ~/.cache/brew-shellenv.sh ] || { mkdir -p ~/.cache && /opt/homebrew/bin/brew shellenv > ~/.cache/brew-shellenv.sh; }
+. ~/.cache/brew-shellenv.sh
 
 # Enable tab completion for `g` by marking it as an alias for `git`
 if type _git &> /dev/null; then
@@ -69,12 +77,15 @@ export PATH="/opt/homebrew/opt/helm@3/bin:$PATH";
 # Added by Antigravity
 export PATH="{{ .chezmoi.homeDir }}/.antigravity/antigravity/bin:$PATH";
 
-# Switch to nushell for interactive shells (login + subshells)
-if [[ $- == *i* && -z ${NU_VERSION-} ]]; then
+# Switch to nushell for interactive terminal sessions only (login + subshells).
+# `bash -ilc CMD`, piped stdin and a nested `bash` from inside nu stay in bash, so
+# apps that read the login environment and coding agents keep working. SHELL is
+# left as bash for the same reason: agents use $SHELL and don't support nu.
+if [[ $- == *i* && -t 0 && -z ${BASH_EXECUTION_STRING-} && -z ${NU_VERSION-} ]]; then
   shopt -q login_shell && LOGIN_OPTION='--login' || LOGIN_OPTION=''
-  SHELL=/opt/homebrew/bin/nu exec nu $LOGIN_OPTION
+  exec /opt/homebrew/bin/nu $LOGIN_OPTION
 fi
 
-. "$HOME/.local/bin/env"
+if [ -f "$HOME/.local/bin/env" ]; then . "$HOME/.local/bin/env"; fi
 
-. "$HOME/.atuin/bin/env"
+if [ -f "$HOME/.atuin/bin/env" ]; then . "$HOME/.atuin/bin/env"; fi

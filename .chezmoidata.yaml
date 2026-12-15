@@ -1,0 +1,23 @@
+# Defaults for a Mac whose chezmoi.toml predates profiles: hybrid, with everything.
+# `chezmoi init` writes the per-Mac choice to ~/.config/chezmoi/chezmoi.toml.
+profile: hybrid
+claudeCurlUrl: "" # private, so only ever set in chezmoi.toml
+groups:
+  - kubernetes # clusters, cloud CLIs, image signing and scanning
+  - containers # docker and colima
+  - languages # go, rust, node, java, dotnet, python
+  - media # ffmpeg, imagemagick, graphviz
+  - delivery # dagger, depot, cloudflared, oauth2c
+  - jira
+  - git-extras # lazygit, lazyworktree, gitbutler, git-filter-repo
+  - scanners # gitleaks, trufflehog
+  - claude
+  - codex
+  - other-ai # copilot, gemini, llm
+  - agent-terminals # tuios, supacode, and the herdr and rex hooks
+  - zed
+  - vscode
+  - apps # raycast, obsidian, vlc, scroll-reverser
+  - windows # tiling window managers, bars, borders, karabiner
+  - personal # games, music, chat
+  - misc # everything else on the hybrid Mac
