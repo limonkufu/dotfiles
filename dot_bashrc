@@ -3,4 +3,6 @@
 if [ -f "$HOME/.local/bin/env" ]; then . "$HOME/.local/bin/env"; fi
 
 [[ -f ~/.bash-preexec.sh ]] && source ~/.bash-preexec.sh
-eval "$(atuin init bash)"
+# Only interactive shells with atuin on PATH: an ssh command runs a
+# non-interactive bash that reads this file with a PATH that lacks Homebrew.
+if [[ $- == *i* ]] && command -v atuin >/dev/null; then eval "$(atuin init bash)"; fi
